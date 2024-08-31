@@ -2,7 +2,7 @@
 Here I will provide some basic information on how to play around with the simulation.<br>
 
 ### Keybinds
-Moving is done with WASD, spacebar and shift, you can look around with the mouse and speed can be adjusted with the mouse wheel.<br>
+Moving is done with WASD, spacebar and shift, you can look around with the mouse and adjust speed with the mouse wheel.<br>
 The simulation can be toggled with T and Vsync with V.<br>
 Theres also camera roll with the arrow keys.<br>
 To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
