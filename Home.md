@@ -2,9 +2,10 @@
 Here I will provide some basic information on how to play around with the simulation.<br>
 
 ### Keybinds
-Moving is done with WASD, spacebar and shift, you can look around with the mouse.<br>
+Moving is done with WASD, spacebar and shift, you can look around with the mouse and speed can be adjusted with the mouse wheel.<br>
 The simulation can be toggled with T and Vsync with V.<br>
-Theres also camera roll with the arrow keys.
+Theres also camera roll with the arrow keys.<br>
+To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
 
 # Tinkering
 The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java), [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute) and the [height based gradient](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/gradient.frag).
