@@ -9,7 +9,7 @@ In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/maste
 These are to be approached carefully as setting them too large will decrease simulation speed or even crash your PC at extremes.
 A 1k\*1k area consumes more than 3.8MB of VRAM.<br>
 On my Radeon RX6800 5 simulation steps per frame is the max to have a 1k\*1k map be iterated at 60FPS.
-Turning this number too high crashed my PC. <details>I calculated that running 1000 steps on a 10000\*10000 map should take about 5 minutes, but after like 20 minutes of waiting (during which my PC locks up cause the GPU is very occupied) i noticed my fans didnt spin anymore and figured my kernel had paniced.</details>
+Turning this number too high crashed my PC. <details>I calculated that running 1k steps on a 10k\*10k map should take about 5 minutes, but after like 20 minutes of waiting (during which my PC locks up cause the GPU is very occupied) i noticed my fans didnt spin anymore, figured my kernel had paniced and had to forcefully shutdown.</details>
 
 ### Simulation parameters
 The compute shaders contain parameters at the top which are the same as the one in the research paper I implemented (with some extra).
