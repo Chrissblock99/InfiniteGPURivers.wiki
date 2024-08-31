@@ -4,18 +4,22 @@ The simulation can be toggled with T and Vsync with V.
 
 The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java), [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute) and the [height based gradient](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/gradient.frag).
 
-In the Main file the xSize and zSize variables can be used to adjust the size of the height map. Be careful when going into the thousands with these, as it will consume GBs worth of VRAM. At 10000\*10000 you will also experience lag (and an utter incapability to simulate anything at reasonable speeds). <br>
-Additionally line 170 (will probably change and i'll forget to update it) specifies how many simulation steps to do per frame:<br>
-    gpuTerrainEroder.erosionSteps(5);<br>
-As with the height map size, be very careful with this. On my Radeon RX6800 5 is the max to have a 1000\*1000 map be iterated at 60FPS.
-Turning this number too high can actually crash your PC. <details>I calculated that running 1000 steps on a 10000\*10000 map should take about 5 minutes, but after like 20 minutes of waiting (during which my PC locks up cause the GPU is very occupied) i noticed my fans didnt spin anymore and figured my kernel had paniced.</details>
+### Height map size and simulation steps per frame
+In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) the xSize, zSize and simulationStepsPerFrame variables can be found at line 27. They are used to adjust the size of the height map and simulation steps per frame.<br>
+These are to be approached carefully as setting them too large will decrease simulation speed or even crash your PC at extremes.
+A 1k\*1k area consumes more than 3.8MB of VRAM.<br>
+On my Radeon RX6800 5 simulation steps per frame is the max to have a 1k\*1k map be iterated at 60FPS.
+Turning this number too high crashed my PC. <details>I calculated that running 1000 steps on a 10000\*10000 map should take about 5 minutes, but after like 20 minutes of waiting (during which my PC locks up cause the GPU is very occupied) i noticed my fans didnt spin anymore and figured my kernel had paniced.</details>
 
+### Simulation parameters
 The compute shaders contain parameters at the top which are the same as the one in the research paper I implemented (with some extra).
-Note that some parameters are used multiple times in different shaders and will need to be adjusted everywhere for normal results.
+Note that some parameters are used multiple times in different shaders and will need to be adjusted everywhere for normal results.<br>
+A summary of all values and their defaults can be found at the top of the [GPUTerrainEroder](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/GPUTerrainEroder.java)
 
-Lastly line 10 in the gradient shader<br>
+Theres also [initTextures](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/compute/initTextures.comp), where you can play around with how the initial terrain is generated.
+
+### Height rendering
+Line 10 in the [gradient shader](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/gradient.frag)<br>
     float gradient = pos.y/60 + .5;<br>
 computes a 0 to 1 gradient for the heightmap, the value 60 should be adjusted to reflect your maximum terrain height.
-
-Theres also initTextures, where you can play around with how the initial terrain is generated.
 
