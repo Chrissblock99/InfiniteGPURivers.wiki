@@ -1,7 +1,12 @@
-Welcome to the InfiniteGPURivers wiki!<br>
+**Welcome to the InfiniteGPURivers wiki!**<br>
 Here I will provide some basic information on how to play around with the simulation.<br>
-The simulation can be toggled with T and Vsync with V.
 
+### Keybinds
+Moving is done with WASD, spacebar and shift, you can look around with the mouse.<br>
+The simulation can be toggled with T and Vsync with V.<br>
+Theres also camera roll with the arrow keys.
+
+# Tinkering
 The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java), [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute) and the [height based gradient](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/gradient.frag).
 
 ### Height map size and simulation steps per frame
