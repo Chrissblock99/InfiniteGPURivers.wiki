@@ -4,7 +4,7 @@ Here I will provide some basic information on how to play around with the simula
 ### Keybinds
 Moving is done with WASD, spacebar and shift, you can look around with the mouse and adjust speed with the mouse wheel.<br>
 The simulation can be toggled with T and Vsync with V.<br>
-Theres also camera roll with the arrow keys.<br>
+Theres also camera roll with the arrow keys and an old but faster renderer can be toggled with G.<br>
 To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
 
 # Tinkering
@@ -24,7 +24,7 @@ A summary of all values and their defaults can be found at the top of the [GPUTe
 
 Theres also [initTextures](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/compute/initTextures.comp), where you can play around with how the initial terrain is generated.
 
-### Height rendering
+### Height rendering (old render mode)
 Line 10 in the [gradient shader](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/gradient.frag)<br>
     float gradient = pos.y/60 + .5;<br>
 computes a 0 to 1 gradient for the heightmap, the value 60 should be adjusted to reflect your maximum terrain height.
