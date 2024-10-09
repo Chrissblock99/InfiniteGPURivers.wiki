@@ -22,4 +22,4 @@ The compute shaders contain parameters at the top which are the same as the one 
 Note that some parameters are used multiple times in different shaders and will need to be adjusted everywhere for normal results.<br>
 A summary of all values and their defaults can be found at the top of the [GPUTerrainEroder](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/GPUTerrainEroder.java)
 
-Theres also [initTextures](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/compute/initTextures.comp), where you can play around with how the initial terrain is generated.
+Theres also [genHeightMap](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/compute/genHeightMap.comp), where you can play around with how the initial terrain is generated.
