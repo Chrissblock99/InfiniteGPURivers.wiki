@@ -11,7 +11,7 @@ To change the keybinds see the [MovementController](https://github.com/Chrissblo
 The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) and [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute).
 
 ### Height map size and simulation steps per frame
-In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) the xSize, zSize and simulationStepsPerFrame variables can be found at line 23. They are used to adjust the size of the height map and simulation steps per frame.<br>
+In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) the xSize, zSize and simulationStepsPerFrame variables can be found at line 26. They are used to adjust the size of the height map and simulation steps per frame.<br>
 These are to be approached carefully as setting them too large will decrease simulation speed or even crash your PC at extremes.
 A 1k\*1k area consumes more than 3.8MB of VRAM.<br>
 On my Radeon RX6800 5 simulation steps per frame is the max to have a 1k\*1k map be iterated at 60FPS.
