@@ -4,7 +4,8 @@ Here I will provide some basic information on how to play around with the simula
 ### Keybinds
 Moving is done with WASD, spacebar and shift, you can look around with the mouse and adjust speed with the mouse wheel.<br>
 The simulation can be toggled with T and Vsync with V.<br>
-You can also recenter the simulation region with R and roll the camera with the arrow keys.<br>
+Additionally you can recenter the simulation region with R and roll the camera with the arrow keys.<br>
+Theres also the F key, which saves the currently simulated region as a heightmap to the images folder.<br>
 To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
 
 # Tinkering
