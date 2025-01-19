@@ -3,7 +3,7 @@ Here I will provide some basic information on how to play around with the simula
 
 ### Keybinds
 Moving is done with WASD, spacebar and shift, you can look around with the mouse and adjust speed with the mouse wheel.<br>
-The simulation can be toggled with T and Vsync with V.<br>
+The simulation can be toggled with T, Vsync with V and theres a wireFrame mode on E.<br>
 Additionally you can recenter the simulation region with R and roll the camera with the arrow keys.<br>
 Theres also the F key, which saves the currently simulated region as a heightmap to the images folder.<br>
 To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
@@ -12,7 +12,8 @@ To change the keybinds see the [MovementController](https://github.com/Chrissblo
 The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) and [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute).
 
 ### Height map size and simulation steps per frame
-In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) the xSize, zSize and simulationStepsPerFrame variables can be found at line 26. They are used to adjust the size of the height map and simulation steps per frame.<br>
+In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) a config section can be found at around line 35.
+The xSize, zSize and simulationStepsPerFrame variables are used to adjust the size of the height map and simulation steps per frame.<br>
 These are to be approached carefully as setting them too large will decrease simulation speed or even crash your PC at extremes.
 A 1k\*1k area consumes more than 3.8MB of VRAM.<br>
 On my Radeon RX6800 5 simulation steps per frame is the max to have a 1k\*1k map be iterated at 60FPS.
