@@ -16,6 +16,7 @@ Which means we can end up with shapes like this: <br>
 But this isn't a problem as it can be iterated in just 5 steps: <br>
 ![image](https://github.com/user-attachments/assets/19417d71-a4ed-4578-84a7-5e6320c1b58c) <br>
 <br>
-In conclusion we can iterate on any flat surface we find.
+In conclusion we can iterate on any flat region of iterations that we find and also iterate over inclines. <br>
+Do not confuse this with actual physical features, this is only talking about the "shape" of iterations.
 
 
