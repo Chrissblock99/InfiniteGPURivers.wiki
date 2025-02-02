@@ -6,7 +6,7 @@ To compute the next iteration at a point (x, y) it takes the 3x3 area around tha
 Heres a simplifed example: <br>
 ![image](https://github.com/user-attachments/assets/fef42855-34cb-43a6-af82-46d59472c3c4) <br>
 The initial terrain is represented by the bottom line of squares and the next iteration is shown above that. <br>
-This is 1D so instead of taking a 3x3 area it only takes 3 surounding elements. <br>
+This is 1D so instead of taking a 3x3 area it only takes 3 surrounding elements. <br>
 Because the results are written to a different place than where we read from, all steps of the same iteration can be executed in parallel. <br>
 ![image](https://github.com/user-attachments/assets/92089515-8fda-419e-8923-78eb68d942b7) <br>
 But we don't have infinite resources so we can only compute a limited amount of steps at once. <br>
