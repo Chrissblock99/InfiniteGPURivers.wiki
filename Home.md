@@ -4,24 +4,21 @@ Here I will provide some basic information on how to play around with the simula
 ### Keybinds
 Moving is done with WASD, spacebar and shift, you can look around with the mouse and adjust speed with the mouse wheel.<br>
 The simulation can be toggled with T, Vsync with V and theres a wireFrame mode on E.<br>
-Additionally you can recenter the simulation region with R and roll the camera with the arrow keys.<br>
-Theres also the F key, which saves the currently simulated region as a heightmap to the images folder.<br>
-To change the keybinds see the [MovementController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/MovementController.java).
+Render distance is adjustable with M and N, you can enable iteration debug info with I and roll the camera with the arrow keys.<br>
+Theres also the F key, which saves the currently simulated region as a heightmap to the images folder (crashes with too large terrain heights).<br>
+To change the keybinds see the [InputController](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/kotlin/InputController.kt).
 
 # Tinkering
-The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) and [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/java/me/chriss99/shader/compute).
-
-### Height map size and simulation steps per frame
-In [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/Main.java) a config section can be found at around line 35.
-The xSize, zSize and simulationStepsPerFrame variables are used to adjust the size of the height map and simulation steps per frame.<br>
-These are to be approached carefully as setting them too large will decrease simulation speed or even crash your PC at extremes.
-A 1k\*1k area consumes more than 3.8MB of VRAM.<br>
-On my Radeon RX6800 5 simulation steps per frame is the max to have a 1k\*1k map be iterated at 60FPS.
-Turning this number too high crashed my PC. <details>I calculated that running 1k steps on a 10k\*10k map should take about 5 minutes, but after like 20 minutes of waiting (during which my PC locks up cause the GPU is very occupied) i noticed my fans didnt spin anymore, figured my kernel had paniced and had to forcefully shutdown.</details>
+The most important files are [the Main file](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/kotlin/Main.kt) and [compute shaders](https://github.com/Chrissblock99/InfiniteGPURivers/tree/master/src/main/glsl/compute).
 
 ### Simulation parameters
 The compute shaders contain parameters at the top which are the same as the one in the research paper I implemented (with some extra).
 Note that some parameters are used multiple times in different shaders and will need to be adjusted everywhere for normal results.<br>
-A summary of all values and their defaults can be found at the top of the [GPUTerrainEroder](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/GPUTerrainEroder.java)
+A summary of all values and their defaults can be found at the top of the [GPUTerrainEroder](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/kotlin/erosion/GPUTerrainEroder.kt)
 
-Theres also [genHeightMap](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/java/me/chriss99/shader/compute/genHeightMap.comp), where you can play around with how the initial terrain is generated.
+Theres also [genHeightMap](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/glsl/compute/genHeightMap.comp), where you can play around with how the initial terrain is generated.
+
+### Colors and lighting
+Most major visuals can be changed in [the fragment shader](https://github.com/Chrissblock99/InfiniteGPURivers/blob/master/src/main/glsl/tesselation/colors.frag).
+It has access to the (untransformed) position, normals, wether it is rendering water or not and the camera position.
+Additionally there is "otherHeight" which contains the water height if terrain is being rendered or the terrain height if water is being rendered. This is used to stop rendering water that is covered by terrain or color underwater terrain differently.
